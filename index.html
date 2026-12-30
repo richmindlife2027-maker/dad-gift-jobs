@@ -27,6 +27,7 @@
     .save { width: 100%; font-size: 22px; font-weight: bold; padding: 14px; margin-top: 18px; border: 0; border-radius: 12px; background: #14532d; color: #fff; cursor: pointer; }
     .record { border-top: 2px solid #ddd; padding: 12px 0; font-size: 20px; }
     .record button { font-size: 17px; padding: 6px 14px; border: 0; border-radius: 999px; background: #fee2e2; color: #b91c1c; cursor: pointer; margin-left: 8px; }
+    .record button.edit-btn { background: #dcfce7; color: #14532d; }
     .empty { font-size: 20px; color: #555; }
     footer { text-align: center; font-size: 17px; color: #555; padding: 20px; }
   </style>
@@ -69,7 +70,7 @@
       <label for="mountain">산 이름</label><input id="mountain" type="text" placeholder="예: 무학산">
       <label for="date">등산한 날짜</label><input id="date" type="date">
       <label for="memo">메모 (선택)</label><textarea id="memo" rows="2" placeholder="예: 날씨 좋았음"></textarea>
-      <button class="save" type="button" onclick="saveRecord()">💾 기록 저장하기</button>
+      <button class="save" id="saveBtn" type="button" onclick="saveRecord()">💾 기록 저장하기</button>
       <div id="records"></div>
     </div>
     <h2 class="section-title">🥾 산 코스 목록</h2>
@@ -100,11 +101,14 @@
   <footer>아빠의 새로운 도전을 응원합니다. ❤️</footer>
   <script>
     var KEY = 'dadHikingRecords';
+    var editingIndex = -1;
     function loadRecords() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
     function escapeHtml(s) { return s.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-    function renderRecords() { var list = loadRecords(); var box = document.getElementById('records'); if (!list.length) { box.innerHTML = '<p class="empty">아직 기록이 없어요. 첫 등산을 기록해 보세요!</p>'; return; } box.innerHTML = list.map(function (r, i) { return '<div class="record">⛰️ <strong>' + escapeHtml(r.mountain) + '</strong>' + (r.date ? ' · ' + escapeHtml(r.date) : '') + (r.memo ? '<br>' + escapeHtml(r.memo) : '') + '<button type="button" onclick="deleteRecord(' + i + ')">삭제</button></div>'; }).join(''); }
-    function saveRecord() { var mountain = document.getElementById('mountain').value.trim(); if (!mountain) { alert('산 이름을 입력해 주세요.'); return; } var list = loadRecords(); list.unshift({ mountain: mountain, date: document.getElementById('date').value, memo: document.getElementById('memo').value.trim() }); localStorage.setItem(KEY, JSON.stringify(list)); document.getElementById('mountain').value=''; document.getElementById('date').value=''; document.getElementById('memo').value=''; renderRecords(); alert('저장했어요!'); }
-    function deleteRecord(i) { var list = loadRecords(); list.splice(i,1); localStorage.setItem(KEY, JSON.stringify(list)); renderRecords(); }
+    function renderRecords() { var list = loadRecords(); var box = document.getElementById('records'); if (!list.length) { box.innerHTML = '<p class="empty">아직 기록이 없어요. 첫 등산을 기록해 보세요!</p>'; return; } box.innerHTML = list.map(function (r, i) { return '<div class="record">⛰️ <strong>' + escapeHtml(r.mountain) + '</strong>' + (r.date ? ' · ' + escapeHtml(r.date) : '') + (r.memo ? '<br>' + escapeHtml(r.memo) : '') + '<button class="edit-btn" type="button" onclick="editRecord(' + i + ')">✏️ 수정</button><button type="button" onclick="deleteRecord(' + i + ')">삭제</button></div>'; }).join(''); }
+    function resetForm() { editingIndex = -1; document.getElementById('mountain').value=''; document.getElementById('date').value=''; document.getElementById('memo').value=''; document.getElementById('saveBtn').textContent = '💾 기록 저장하기'; }
+    function editRecord(i) { var r = loadRecords()[i]; if (!r) return; editingIndex = i; document.getElementById('mountain').value = r.mountain; document.getElementById('date').value = r.date || ''; document.getElementById('memo').value = r.memo || ''; document.getElementById('saveBtn').textContent = '✏️ 수정한 내용 저장하기'; document.getElementById('mountain').focus(); document.getElementById('mountain').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    function saveRecord() { var mountain = document.getElementById('mountain').value.trim(); if (!mountain) { alert('산 이름을 입력해 주세요.'); return; } var list = loadRecords(); var record = { mountain: mountain, date: document.getElementById('date').value, memo: document.getElementById('memo').value.trim() }; if (editingIndex >= 0 && list[editingIndex]) { list[editingIndex] = record; } else { list.unshift(record); } localStorage.setItem(KEY, JSON.stringify(list)); resetForm(); renderRecords(); alert('저장했어요!'); }
+    function deleteRecord(i) { var list = loadRecords(); list.splice(i,1); localStorage.setItem(KEY, JSON.stringify(list)); if (editingIndex === i) resetForm(); renderRecords(); }
     renderRecords();
   </script>
 </body>
