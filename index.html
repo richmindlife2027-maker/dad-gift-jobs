@@ -173,3 +173,23 @@
   </script>
 </body>
 </html>
+
+<script>
+  var JOB_REGIONS = {
+    '한국국토정보공사 사장 공모': '전북 전주',
+    '공간정보품질관리원 상임이사 공모': '서울',
+    '한국산업단지공단 비상임이사 공모': '대구',
+    '강동구 도시계획위원회 위원 공개모집': '서울 강동구',
+    '노인일자리 신청': '전국',
+    '중장비 채용공고': '전국',
+    '건설현장 채용공고': '전국',
+    '굴착기 기사 채용공고': '전국',
+    '지게차 기사 채용공고': '전국',
+    '경남 자문 채용': '경남',
+    '부산 고문 채용': '부산',
+    '경북 임원 채용': '경북',
+    '대구 자문 채용': '대구',
+    '나라일터 (공공기관 채용)': '전국'
+  };
+  document.querySelectorAll('h3').forEach(function (h) { var region = JOB_REGIONS[h.textContent.trim()]; if (region) h.textContent = h.textContent.trim() + ' (' + region + ')'; });
+</script>
