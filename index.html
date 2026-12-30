@@ -21,6 +21,8 @@
     .card .deadline { font-size: 21px; font-weight: bold; color: #b91c1c; margin: 0 0 6px; }
     .card .desc { font-size: 20px; margin: 0 0 6px; }
     .card .go { font-size: 20px; color: #14532d; font-weight: bold; margin: 0; }
+    .done-btn { font-size: 20px; font-weight: bold; padding: 12px 24px; margin-top: 10px; border: 2px solid #14532d; border-radius: 999px; background: #fff; color: #14532d; cursor: pointer; }
+    .done-btn.done { background: #14532d; color: #fff; }
     .box { background: #fff; border: 2px solid #14532d; border-radius: 16px; padding: 20px 22px; margin: 14px 0; }
     label { display: block; font-size: 20px; font-weight: bold; margin: 14px 0 6px; }
     input, textarea { width: 100%; font-size: 21px; padding: 11px; border: 2px solid #888; border-radius: 10px; }
@@ -74,13 +76,30 @@
       <div id="records"></div>
     </div>
     <h2 class="section-title">🥾 산 코스 목록</h2>
-    <p class="section-desc">카드를 누르면 지도에서 위치를 볼 수 있어요.</p>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=창원+무학산" target="_blank" rel="noopener"><h3>무학산 (창원)</h3><p class="desc">창원의 대표 산이에요.</p><p class="go">지도에서 보기 →</p></a>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=창원+비음산" target="_blank" rel="noopener"><h3>비음산 (창원)</h3><p class="desc">용지호수공원 근처에서 시작할 수 있어요.</p><p class="go">지도에서 보기 →</p></a>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=창원+천주산" target="_blank" rel="noopener"><h3>천주산 (창원)</h3><p class="desc">봄 진달래로 유명한 산이에요.</p><p class="go">지도에서 보기 →</p></a>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=창원+장복산" target="_blank" rel="noopener"><h3>장복산 (진해)</h3><p class="desc">바다 전망이 좋은 진해의 산이에요.</p><p class="go">지도에서 보기 →</p></a>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=창원+정병산" target="_blank" rel="noopener"><h3>정병산 (창원)</h3><p class="desc">창원 시내에서 가까운 산이에요.</p><p class="go">지도에서 보기 →</p></a>
-    <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=북한산+둘레길" target="_blank" rel="noopener"><h3>북한산 둘레길 (서울)</h3><p class="desc">완만한 둘레길이에요.</p><p class="go">지도에서 보기 →</p></a>
+    <p class="section-desc">실제 코스와 해발 높이, 중간에 쉬는 장소를 적었어요. 다녀오면 '등반완료' 버튼을 눌러주세요. 완료한 산은 아래 완료 파트로 옮겨져 저장돼요.</p>
+    <div id="courseList">
+    <div class="card" data-order="1"><h3>무학산 (창원) · 해발 761m</h3><p class="desc">코스: 서원곡 입구 → 만날고개 → 정상 → 서원곡으로 하산</p><p class="desc">약 2~3시간 · 난이도 보통</p><p class="desc">☕ 쉬는 장소: 만날고개 쉼터, 정상 전망 데크</p><button class="done-btn" type="button" data-course="muhak" onclick="toggleDone('muhak')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="2"><h3>비음산 (창원) · 해발 510m</h3><p class="desc">코스: 용추계곡 입구 → 용추계곡 → 비음산 정상 → 날개봉 → 용추계곡으로 하산</p><p class="desc">약 2~3시간 · 난이도 보통</p><p class="desc">☕ 쉬는 장소: 용추계곡 그늘, 진례산성터 부근</p><button class="done-btn" type="button" data-course="bieum" onclick="toggleDone('bieum')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="3"><h3>천주산 (창원) · 해발 약 640m</h3><p class="desc">코스: 달천계곡 입구 → 달천계곡 → 천주봉(정상) → 달천계곡으로 하산</p><p class="desc">약 2~3시간 · 난이도 보통 · 봄 진달래 유명</p><p class="desc">☕ 쉬는 장소: 달천계곡 옆 쉼터, 중간 전망 쉼터</p><button class="done-btn" type="button" data-course="cheonju" onclick="toggleDone('cheonju')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="4"><h3>장복산 (진해) · 해발 582m</h3><p class="desc">코스: 장복산공원 → 편백치유의숲 → 장복산 정상 → 덕주봉 → 안민고개</p><p class="desc">약 3~4시간 · 난이도 보통~힘듦</p><p class="desc">☕ 쉬는 장소: 편백치유의숲 벤치, 안민고개 전망대</p><button class="done-btn" type="button" data-course="jangbok" onclick="toggleDone('jangbok')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="5"><h3>정병산 (창원) · 해발 566m</h3><p class="desc">코스: 소목고개(창원국제사격장 쪽) → 전단쉼터 → 정병산 정상 → 소목고개로 하산</p><p class="desc">약 2시간 · 난이도 보통</p><p class="desc">☕ 쉬는 장소: 중간 전단쉼터 정자</p><button class="done-btn" type="button" data-course="jeongbyeong" onclick="toggleDone('jeongbyeong')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="6"><h3>북한산 백운대 (서울) · 해발 837m</h3><p class="desc">코스: 북한산성 입구 → 보리사 → 백운산장 → 백운봉암문 → 백운대 정상 → 같은 길로 하산</p><p class="desc">약 3~4시간 · 난이도 힘듦 (정상 바위 구간 주의)</p><p class="desc">☕ 쉬는 장소: 백운산장, 백운봉암문</p><button class="done-btn" type="button" data-course="bukhansan" onclick="toggleDone('bukhansan')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="7"><h3>🆕 불모산 (창원) · 해발 802m</h3><p class="desc">코스: 성주사 입구 → 성주사 → 불모산 정상 → 같은 길로 하산</p><p class="desc">약 3시간 · 난이도 보통~힘듦</p><p class="desc">☕ 쉬는 장소: 성주사 경내와 중간 쉼터에서 쉬세요.</p><button class="done-btn" type="button" data-course="bulmo" onclick="toggleDone('bulmo')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="8"><h3>🆕 용지봉 (창원) · 해발 723m</h3><p class="desc">코스: 용지호수공원 쪽 입구 → 능선길 → 용지봉 정상 → 같은 길로 하산</p><p class="desc">약 2~3시간 · 난이도 보통</p><p class="desc">☕ 쉬는 장소: 능선 중간 쉼터와 정상 전망 자리에서 쉬세요.</p><button class="done-btn" type="button" data-course="yongji" onclick="toggleDone('yongji')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="9"><h3>🆕 대암산 (창원) · 해발 669m</h3><p class="desc">코스: 대방동 입구 → 능선길 → 대암산 정상 → 같은 길로 하산</p><p class="desc">약 2~3시간 · 난이도 보통</p><p class="desc">☕ 쉬는 장소: 능선 중간 쉼터에서 창원 시내를 보며 쉬세요.</p><button class="done-btn" type="button" data-course="daeam" onclick="toggleDone('daeam')">✅ 등반완료 눌러주세요</button></div>
+    <div class="card" data-order="10"><h3>🆕 화왕산 (창녕) · 해발 757m</h3><p class="desc">코스: 자하곡 입구 → 자하곡 계곡 → 화왕산성 → 정상 → 같은 길로 하산</p><p class="desc">약 3~4시간 · 난이도 보통 · 가을 억새 유명</p><p class="desc">☕ 쉬는 장소: 자하곡 계곡 그늘과 화왕산성 안 억새밭에서 쉬세요.</p><button class="done-btn" type="button" data-course="hwawang" onclick="toggleDone('hwawang')">✅ 등반완료 눌러주세요</button></div>
+    </div>
+    <h2 class="section-title">🏆 완료한 산</h2>
+    <p class="section-desc">등반완료를 누른 산은 여기에 남겨져요. 다시 누르면 코스 목록으로 돌아가요.</p>
+    <div id="doneList"><p class="empty" id="doneEmpty">아직 완료한 산이 없어요. 첫 등반을 완료해 보세요!</p></div>
+    <h2 class="section-title">🚨 등산 위급상황 대처방안</h2>
+    <div class="card"><h3>길을 잃었을 때</h3><p class="desc">① 그 자리에 멈추고 당황하지 마세요. ② 119에 전화해 산 이름과 마지막으로 본 표지판·쉼터 이름을 알려주세요. 산악위치표지판 번호가 보이면 그 번호를 알려주는 게 가장 정확해요. ③ 모르는 지름길로 내려가지 말고, 아는 길로만 천천히 돌아가세요.</p></div>
+    <div class="card"><h3>다쳤을 때 (넘어짐·삠·상처)</h3><p class="desc">무리해서 걷지 말고 그늘에서 쉬세요. 피가 나면 깨끗한 천으로 눌러 지혈하고, 발목을 삐었으면 스틱이나 나뭇가지로 고정하세요. 걸을 수 없으면 119에 전화해 구조를 요청하세요.</p></div>
+    <div class="card"><h3>날씨가 갑자기 나빠질 때</h3><p class="desc">비·바람이 세지면 정상 욕심을 버리고 바로 하산하세요. 젖은 옷은 체온을 빼앗으니 바람막이를 입고, 따뜻한 음료를 마시며 몸을 따뜻하게 하세요. 번개가 치면 능선과 큰 나무 아래를 피하세요.</p></div>
+    <div class="card"><h3>해가 지기 전에</h3><p class="desc">오후 늦게는 새 코스를 시작하지 마세요. 출발 전에 가족에게 어느 산, 어느 코스로 가는지, 몇 시쯤 내려올지 알려주세요. 일행과 떨어지지 말고, 휴대폰 배터리를 아껴 쓰세요.</p></div>
+    <h2 class="section-title">🎒 챙겨다니면 좋은 것들</h2>
+    <div class="card"><h3>꼭 챙기세요</h3><p class="desc">💧 물 (넉넉히) · 🍫 간식/에너지바 · 🥾 등산화 · 🦯 등산 스틱 · 🧥 바람막이/여벌 옷 · 🧢 모자·장갑 · ☀️ 선크림</p></div>
+    <div class="card"><h3>있으면 든든해요</h3><p class="desc">🔦 헤드랜턴 · 🔋 보조배터리 · 🩹 밴드·파스·상비약 · 📣 호루라기 · 🌧️ 우의 · 🗺️ 오프라인 지도 앱 · 💵 현금·신분증</p></div>
     <h2 class="section-title">🛒 등산 구매 - 워크업 지점 (상남동에서 가까운 순)</h2>
     <p class="section-desc">창원 상남동에서 가까운 순으로 대략 정리했어요. 카드를 누르면 네이버지도에서 위치와 영업시간을 볼 수 있어요.</p>
     <a class="card" href="https://map.naver.com/p/search/워크업 창원외동점" target="_blank" rel="noopener"><span class="num">1</span><h3>워크업 창원외동점</h3><p class="desc">창원 성산구 외동</p><p class="go">네이버지도에서 보기 →</p></a>
@@ -112,6 +131,7 @@
   <footer>아빠의 새로운 도전을 응원합니다. ❤️</footer>
   <script>
     var KEY = 'dadHikingRecords';
+    var DONE_KEY = 'dadCourseDone';
     var editingIndex = -1;
     function loadRecords() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
     function escapeHtml(s) { return s.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -120,7 +140,11 @@
     function editRecord(i) { var r = loadRecords()[i]; if (!r) return; editingIndex = i; document.getElementById('mountain').value = r.mountain; document.getElementById('date').value = r.date || ''; document.getElementById('memo').value = r.memo || ''; document.getElementById('saveBtn').textContent = '✏️ 수정한 내용 저장하기'; document.getElementById('mountain').focus(); document.getElementById('mountain').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     function saveRecord() { var mountain = document.getElementById('mountain').value.trim(); if (!mountain) { alert('산 이름을 입력해 주세요.'); return; } var list = loadRecords(); var record = { mountain: mountain, date: document.getElementById('date').value, memo: document.getElementById('memo').value.trim() }; if (editingIndex >= 0 && list[editingIndex]) { list[editingIndex] = record; } else { list.unshift(record); } localStorage.setItem(KEY, JSON.stringify(list)); resetForm(); renderRecords(); alert('저장했어요!'); }
     function deleteRecord(i) { var list = loadRecords(); list.splice(i,1); localStorage.setItem(KEY, JSON.stringify(list)); if (editingIndex === i) resetForm(); renderRecords(); }
+    function loadDone() { try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { return {}; } }
+    function renderDone() { var done = loadDone(); var courseList = document.getElementById('courseList'); var doneList = document.getElementById('doneList'); var cards = Array.prototype.slice.call(document.querySelectorAll('#courseList .card, #doneList .card')); cards.sort(function (a, b) { return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order')); }); var doneCount = 0; cards.forEach(function (card) { var btn = card.querySelector('.done-btn'); var isDone = !!done[btn.getAttribute('data-course')]; btn.classList.toggle('done', isDone); btn.textContent = isDone ? '🏆 등반완료! (다시 누르면 취소)' : '✅ 등반완료 눌러주세요'; if (isDone) { doneCount++; doneList.appendChild(card); } else { courseList.appendChild(card); } }); document.getElementById('doneEmpty').style.display = doneCount ? 'none' : 'block'; }
+    function toggleDone(course) { var done = loadDone(); if (done[course]) { delete done[course]; } else { done[course] = new Date().toISOString().slice(0, 10); alert('등반완료! 축하합니다 🎉 완료 파트에 남겨둘게요.'); } localStorage.setItem(DONE_KEY, JSON.stringify(done)); renderDone(); }
     renderRecords();
+    renderDone();
   </script>
 </body>
 </html>
